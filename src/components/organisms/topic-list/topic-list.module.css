@@ -1,6 +1,6 @@
 .contentTarget:focus-visible {
-  outline: var(--focus-ring-width) solid currentColor;
-  outline-offset: var(--space-2);
+  outline: var(--focus-ring-width) solid var(--color-estm-primary);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .headingRow {
@@ -12,7 +12,7 @@
 }
 
 .headingRow p {
-  color: var(--color-text-muted);
+  color: var(--color-estm-text-secondary);
   font-size: var(--font-size-sm);
 }
 
@@ -22,8 +22,15 @@
 }
 
 .empty {
-  border: var(--border-width-default) dashed var(--color-border-strong);
+  border: var(--border-width-default) dashed var(--color-estm-border);
+  border-radius: var(--radius-estm-medium);
   padding: var(--space-5);
+  background: var(--color-estm-surface);
+}
+
+.empty[role="alert"] {
+  border-color: var(--color-estm-error);
+  color: var(--color-estm-error);
 }
 
 @media (max-width: 36rem) {

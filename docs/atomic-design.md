@@ -29,11 +29,20 @@ réutilisation. Les contrats métier et repositories ne sont pas classés comme 
 réutilisables : couleurs sémantiques, typographie, espacements, rayons, ombres, mouvements
 et contraintes partagées. Les modules CSS consomment ces noms avec `var()`.
 
+La galerie `/design-system` utilise la palette ESTM canonique `--color-estm-*`, définie dans le
+même fichier pour ne pas modifier le thème des routes existantes. Ses styles résident dans
+`src/styles/design-system/`; `variables.css` y crée uniquement des alias locaux `--estm-*` vers les
+tokens canoniques. `main.css` est importé par le layout de ce segment et tous les sélecteurs
+demeurent sous `.estm-design-system`. Les alias ne créent pas une seconde source de valeurs.
+
 Exceptions intentionnelles :
 
 - `0`, pourcentages et unités de grille nécessaires au layout ;
 - breakpoints, car les custom properties ne sont pas utilisables dans les conditions de media queries ;
 - couleurs des catégories, qui sont des données métier fixes fournies au point visuel par une custom property locale.
+
+La route de galerie est une page App Router native et statique, utile pour parcourir les décisions
+visuelles sans appliquer son style aux pages de consultation, compte ou publication.
 
 Le contrôle `npm run check:architecture` valide l’arborescence, l’import global des tokens et
 les valeurs visuelles brutes ciblées hors de la source de vérité.

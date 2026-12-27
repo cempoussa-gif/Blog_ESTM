@@ -1,0 +1,32 @@
+.estm-design-system .ds-page {
+  box-sizing: border-box;
+  min-width: 0;
+  color: var(--estm-text);
+  background-color: var(--estm-canvas);
+  font-family: var(--estm-font);
+  font-size: var(--estm-font-body);
+  line-height: var(--estm-line-body);
+  overflow-wrap: anywhere;
+}
+
+.estm-design-system *,
+.estm-design-system *::before,
+.estm-design-system *::after {
+  box-sizing: inherit;
+}
+
+.estm-design-system a {
+  color: inherit;
+}
+
+.estm-design-system button,
+.estm-design-system input,
+.estm-design-system select,
+.estm-design-system textarea {
+  font: inherit;
+}
+
+.estm-design-system img,
+.estm-design-system svg {
+  max-width: 100%;
+}

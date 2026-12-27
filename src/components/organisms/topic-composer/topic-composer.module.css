@@ -1,0 +1,78 @@
+.form {
+  display: grid;
+  gap: var(--space-3);
+  width: min(100%, var(--layout-reading-max));
+  margin-top: var(--space-5);
+}
+
+.form label {
+  color: var(--color-estm-text);
+  font-weight: var(--font-weight-estm-semibold);
+}
+
+.form input,
+.form textarea,
+.form select {
+  min-width: 0;
+  width: 100%;
+  min-height: var(--size-estm-control-min-height);
+  padding: var(--space-3);
+  border: var(--border-width-default) solid var(--color-estm-control-border);
+  border-radius: var(--radius-estm-small);
+  background: var(--color-estm-surface);
+  color: var(--color-estm-text);
+  font: inherit;
+}
+
+.form textarea {
+  resize: vertical;
+}
+
+.form input:focus-visible,
+.form textarea:focus-visible,
+.form select:focus-visible {
+  outline-color: var(--color-estm-primary);
+}
+
+.form p[id$="-hint"] {
+  color: var(--color-estm-text-secondary);
+  font-size: var(--font-size-estm-small);
+}
+
+.form [role="alert"] {
+  color: var(--color-estm-error);
+}
+
+.form [role="status"] {
+  color: var(--color-estm-info);
+}
+
+.form button {
+  justify-self: start;
+  min-height: var(--size-estm-control-min-height);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width-default) solid var(--color-estm-primary);
+  border-radius: var(--radius-estm-small);
+  background: var(--color-estm-primary);
+  color: var(--color-estm-surface);
+  font: inherit;
+  font-weight: var(--font-weight-estm-semibold);
+  cursor: pointer;
+}
+
+.form button:hover:not(:disabled) {
+  border-color: var(--color-estm-primary-hover);
+  background: var(--color-estm-primary-hover);
+}
+
+.form button:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-estm-primary);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.form button:disabled {
+  border-color: var(--color-estm-border);
+  background: var(--color-estm-canvas);
+  color: var(--color-estm-text-secondary);
+  cursor: wait;
+}

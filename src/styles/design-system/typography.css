@@ -1,0 +1,54 @@
+.estm-design-system h1,
+.estm-design-system h2,
+.estm-design-system h3,
+.estm-design-system h4 {
+  color: var(--estm-text);
+  font-weight: var(--estm-font-bold);
+  letter-spacing: var(--estm-letter-spacing);
+  line-height: var(--estm-line-tight);
+  overflow-wrap: anywhere;
+}
+
+.estm-design-system h1 {
+  font-size: var(--estm-font-display);
+}
+
+.estm-design-system h2 {
+  font-size: var(--estm-font-heading);
+}
+
+.estm-design-system h3 {
+  font-size: var(--estm-font-lead);
+}
+
+.estm-design-system p {
+  margin-block: 0 var(--estm-space-3);
+}
+
+.estm-design-system .ds-eyebrow {
+  margin-block-end: var(--estm-space-2);
+  color: var(--estm-primary);
+  font-size: var(--estm-font-small);
+  font-weight: var(--estm-font-bold);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+}
+
+.estm-design-system .ds-lead {
+  color: var(--estm-text-secondary);
+  font-size: var(--estm-font-lead);
+  max-width: var(--layout-copy-max);
+}
+
+.estm-design-system .ds-muted {
+  color: var(--estm-text-secondary);
+}
+
+.estm-design-system .ds-small {
+  font-size: var(--estm-font-small);
+}
+
+.estm-design-system .ds-caption {
+  color: var(--estm-text-secondary);
+  font-size: var(--estm-font-caption);
+}

@@ -1,0 +1,403 @@
+.estm-design-system .ds-button {
+  align-items: center;
+  border: var(--estm-border-width) solid transparent;
+  border-radius: var(--estm-radius);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: var(--estm-font-body);
+  font-weight: var(--estm-font-semibold);
+  gap: var(--estm-space-2);
+  justify-content: center;
+  max-width: 100%;
+  min-height: var(--estm-control-min-height);
+  padding-block: var(--estm-space-2);
+  padding-inline: var(--estm-space-4);
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color var(--estm-motion) var(--estm-ease),
+    border-color var(--estm-motion) var(--estm-ease),
+    color var(--estm-motion) var(--estm-ease);
+}
+
+.estm-design-system .ds-button:focus-visible,
+.estm-design-system a:focus-visible,
+.estm-design-system summary:focus-visible,
+.estm-design-system input:focus-visible,
+.estm-design-system select:focus-visible,
+.estm-design-system textarea:focus-visible {
+  outline: var(--estm-focus-width) solid var(--estm-primary);
+  outline-offset: var(--estm-focus-offset);
+}
+
+.estm-design-system .ds-button--primary {
+  background-color: var(--estm-primary);
+  color: var(--estm-surface);
+}
+
+.estm-design-system .ds-button--primary:hover {
+  background-color: var(--estm-primary-hover);
+}
+
+.estm-design-system .ds-button--secondary {
+  background-color: var(--estm-secondary);
+  color: var(--estm-surface);
+}
+
+.estm-design-system .ds-button--secondary:hover {
+  background-color: color-mix(in srgb, var(--estm-secondary) 86%, var(--estm-text));
+}
+
+.estm-design-system .ds-button--outline {
+  background-color: var(--estm-surface);
+  border-color: var(--estm-text-secondary);
+  color: var(--estm-primary);
+}
+
+.estm-design-system .ds-button--outline:hover {
+  background-color: color-mix(in srgb, var(--estm-primary) 8%, var(--estm-surface));
+}
+
+.estm-design-system .ds-button--ghost {
+  background-color: transparent;
+  color: var(--estm-primary);
+}
+
+.estm-design-system .ds-button--ghost:hover {
+  background-color: color-mix(in srgb, var(--estm-primary) 8%, var(--estm-surface));
+}
+
+.estm-design-system .ds-button:active {
+  box-shadow: inset 0 0 0 var(--estm-border-width) currentColor;
+}
+
+.estm-design-system .ds-button:disabled {
+  background-color: var(--estm-canvas);
+  border-color: var(--estm-border);
+  color: var(--estm-text-secondary);
+  cursor: not-allowed;
+}
+
+.estm-design-system .ds-icon-button {
+  min-width: var(--estm-control-min-height);
+  padding-inline: var(--estm-space-2);
+}
+
+.estm-design-system .ds-icon {
+  font-size: var(--estm-icon-size);
+  line-height: var(--estm-line-tight);
+}
+
+.estm-design-system .ds-button-row,
+.estm-design-system .ds-inline-list {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--estm-space-3);
+}
+
+.estm-design-system .ds-card {
+  background-color: var(--estm-surface);
+  border: var(--estm-border-width) solid var(--estm-border);
+  border-radius: var(--estm-radius-large);
+  box-shadow: var(--estm-shadow);
+  min-width: 0;
+  padding: var(--estm-space-5);
+}
+
+.estm-design-system .ds-card h3 {
+  margin-block: var(--estm-space-2) var(--estm-space-3);
+}
+
+.estm-design-system .ds-card--featured {
+  border-top: var(--estm-space-2) solid var(--estm-primary);
+}
+
+.estm-design-system .ds-card--stat {
+  border-top: var(--estm-space-2) solid var(--estm-secondary);
+}
+
+.estm-design-system .ds-stat-number {
+  color: var(--estm-primary);
+  display: block;
+  font-size: var(--estm-font-stat);
+  font-weight: var(--estm-font-bold);
+  line-height: var(--estm-line-tight);
+}
+
+.estm-design-system .ds-badge,
+.estm-design-system .ds-tag {
+  align-items: center;
+  border-radius: var(--estm-radius-pill);
+  display: inline-flex;
+  font-size: var(--estm-font-small);
+  font-weight: var(--estm-font-semibold);
+  gap: var(--estm-space-1);
+  max-width: 100%;
+  padding-block: var(--estm-space-1);
+  padding-inline: var(--estm-space-3);
+}
+
+.estm-design-system .ds-badge--brand {
+  background-color: var(--estm-primary);
+  color: var(--estm-surface);
+}
+
+.estm-design-system .ds-badge--accent {
+  background-color: var(--estm-accent);
+  color: var(--estm-text);
+}
+
+.estm-design-system .ds-tag {
+  background-color: var(--estm-canvas);
+  border: var(--estm-border-width) solid var(--estm-border);
+  color: var(--estm-text);
+}
+
+.estm-design-system .ds-alert {
+  background-color: var(--estm-surface);
+  border: var(--estm-border-width) solid currentColor;
+  border-inline-start-width: var(--estm-space-1);
+  border-radius: var(--estm-radius);
+  padding: var(--estm-space-4);
+}
+
+.estm-design-system .ds-alert--success {
+  background-color: color-mix(in srgb, var(--estm-success) 8%, var(--estm-surface));
+  color: var(--estm-success);
+}
+
+.estm-design-system .ds-alert--warning {
+  background-color: color-mix(in srgb, var(--estm-warning) 8%, var(--estm-surface));
+  color: var(--estm-warning);
+}
+
+.estm-design-system .ds-alert--error {
+  background-color: color-mix(in srgb, var(--estm-error) 8%, var(--estm-surface));
+  color: var(--estm-error);
+}
+
+.estm-design-system .ds-alert--info {
+  background-color: color-mix(in srgb, var(--estm-info) 8%, var(--estm-surface));
+  color: var(--estm-info);
+}
+
+.estm-design-system .ds-alert p:last-child {
+  margin-block-end: 0;
+}
+
+.estm-design-system .ds-notice {
+  background-color: var(--estm-surface);
+  border-inline-start: var(--estm-space-1) solid var(--estm-info);
+  box-shadow: var(--estm-shadow-raised);
+  padding: var(--estm-space-4);
+}
+
+.estm-design-system .ds-field {
+  display: grid;
+  gap: var(--estm-space-2);
+  min-width: 0;
+}
+
+.estm-design-system .ds-field label,
+.estm-design-system .ds-label {
+  color: var(--estm-text);
+  font-weight: var(--estm-font-semibold);
+}
+
+.estm-design-system .ds-field input:not([type="checkbox"]):not([type="radio"]),
+.estm-design-system .ds-field select,
+.estm-design-system .ds-field textarea {
+  background-color: var(--estm-surface);
+  border: var(--estm-border-width) solid var(--estm-text-secondary);
+  border-radius: var(--estm-radius-small);
+  color: var(--estm-text);
+  max-width: 100%;
+  min-height: var(--estm-control-min-height);
+  padding: var(--estm-space-3);
+  width: 100%;
+}
+
+.estm-design-system .ds-field textarea {
+  min-height: calc(var(--estm-control-min-height) * 2);
+  resize: vertical;
+}
+
+.estm-design-system .ds-field input::placeholder,
+.estm-design-system .ds-field textarea::placeholder {
+  color: var(--estm-text-secondary);
+  opacity: 1;
+}
+
+.estm-design-system .ds-field [aria-invalid="true"] {
+  border-color: var(--estm-error);
+}
+
+.estm-design-system .ds-field .ds-error {
+  color: var(--estm-error);
+  font-size: var(--estm-font-small);
+  font-weight: var(--estm-font-semibold);
+}
+
+.estm-design-system .ds-check-row {
+  align-items: start;
+  display: flex;
+  gap: var(--estm-space-2);
+}
+
+.estm-design-system .ds-check-row input {
+  accent-color: var(--estm-primary);
+  flex: 0 0 auto;
+  min-height: var(--estm-control-min-height);
+  width: var(--estm-control-min-height);
+}
+
+.estm-design-system .ds-fieldset {
+  border: var(--estm-border-width) solid var(--estm-border);
+  border-radius: var(--estm-radius);
+  display: grid;
+  gap: var(--estm-space-3);
+  min-width: 0;
+  padding: var(--estm-space-4);
+}
+
+.estm-design-system .ds-fieldset legend {
+  font-weight: var(--estm-font-semibold);
+  padding-inline: var(--estm-space-2);
+}
+
+.estm-design-system .ds-accordion {
+  background-color: var(--estm-surface);
+  border: var(--estm-border-width) solid var(--estm-border);
+  border-radius: var(--estm-radius);
+  padding: var(--estm-space-4);
+}
+
+.estm-design-system .ds-accordion summary {
+  color: var(--estm-primary);
+  cursor: pointer;
+  font-weight: var(--estm-font-semibold);
+}
+
+.estm-design-system .ds-accordion p {
+  margin-block: var(--estm-space-3) 0;
+}
+
+.estm-design-system .ds-tabs {
+  border-block-end: var(--estm-border-width) solid var(--estm-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--estm-space-2);
+}
+
+.estm-design-system .ds-tab {
+  border-block-end: var(--estm-space-1) solid transparent;
+  color: var(--estm-text-secondary);
+  font-weight: var(--estm-font-semibold);
+  padding: var(--estm-space-3);
+}
+
+.estm-design-system .ds-tab--selected {
+  border-color: var(--estm-primary);
+  color: var(--estm-primary);
+}
+
+.estm-design-system .ds-breadcrumbs,
+.estm-design-system .ds-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--estm-space-2);
+  list-style: none;
+  padding: 0;
+}
+
+.estm-design-system .ds-breadcrumbs li + li::before {
+  color: var(--estm-text-secondary);
+  content: "/";
+  margin-inline-end: var(--estm-space-2);
+}
+
+.estm-design-system .ds-pagination a,
+.estm-design-system .ds-pagination span {
+  align-items: center;
+  border: var(--estm-border-width) solid var(--estm-border);
+  border-radius: var(--estm-radius-small);
+  display: inline-flex;
+  justify-content: center;
+  min-height: var(--estm-control-min-height);
+  min-width: var(--estm-control-min-height);
+  padding-inline: var(--estm-space-2);
+}
+
+.estm-design-system .ds-pagination [aria-current="page"] {
+  background-color: var(--estm-primary);
+  border-color: var(--estm-primary);
+  color: var(--estm-surface);
+  font-weight: var(--estm-font-bold);
+}
+
+.estm-design-system .ds-table-wrap {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.estm-design-system .ds-table {
+  border-spacing: 0;
+  table-layout: fixed;
+  width: 100%;
+}
+
+.estm-design-system .ds-table th,
+.estm-design-system .ds-table td {
+  border-block-end: var(--estm-border-width) solid var(--estm-border);
+  overflow-wrap: anywhere;
+  padding: var(--estm-space-3);
+  text-align: start;
+  vertical-align: top;
+}
+
+.estm-design-system .ds-table th {
+  color: var(--estm-primary);
+  font-weight: var(--estm-font-bold);
+}
+
+.estm-design-system .ds-modal-sample {
+  background-color: color-mix(in srgb, var(--estm-primary) 8%, var(--estm-surface));
+  border: var(--estm-border-width) solid var(--estm-border);
+  border-radius: var(--estm-radius-large);
+  padding: var(--estm-space-4);
+}
+
+.estm-design-system .ds-modal-card {
+  background-color: var(--estm-surface);
+  border: var(--estm-border-width) solid var(--estm-border);
+  border-radius: var(--estm-radius-large);
+  box-shadow: var(--estm-shadow-raised);
+  margin-inline: auto;
+  max-width: var(--estm-dialog-max);
+  padding: var(--estm-space-5);
+}
+
+.estm-design-system .ds-modal-card h3 {
+  margin-block: var(--estm-space-2) var(--estm-space-3);
+}
+
+.estm-design-system .ds-mobile-menu {
+  background-color: var(--estm-surface);
+  border: var(--estm-border-width) solid var(--estm-border);
+  border-radius: var(--estm-radius);
+  padding: var(--estm-space-4);
+}
+
+.estm-design-system .ds-mobile-menu ul {
+  display: grid;
+  gap: var(--estm-space-2);
+  list-style: none;
+  padding: 0;
+}
+
+.estm-design-system .ds-mobile-menu a {
+  display: block;
+  padding: var(--estm-space-2);
+  text-decoration: none;
+}

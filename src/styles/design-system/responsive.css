@@ -1,0 +1,71 @@
+@media (max-width: 767px) {
+  .estm-design-system .ds-page {
+    padding: var(--estm-space-3);
+  }
+
+  .estm-design-system .ds-nav-links {
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+
+  .estm-design-system .ds-nav {
+    align-items: flex-start;
+  }
+
+  .estm-design-system .ds-hero {
+    padding: var(--estm-space-4);
+  }
+
+  .estm-design-system .ds-section {
+    margin-block: var(--estm-space-6);
+  }
+
+  .estm-design-system .ds-card {
+    padding: var(--estm-space-4);
+  }
+}
+
+@media (max-width: 360px) {
+  .estm-design-system .ds-nav-dropdown ul {
+    left: 0;
+    right: auto;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .estm-design-system .ds-grid--two,
+  .estm-design-system .ds-grid--three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .estm-design-system .ds-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .estm-design-system .ds-page {
+    padding: var(--estm-space-6);
+  }
+
+  .estm-design-system .ds-grid--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .estm-design-system .ds-grid--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .estm-design-system .ds-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .estm-design-system *,
+  .estm-design-system *::before,
+  .estm-design-system *::after {
+    scroll-behavior: auto;
+    transition-duration: var(--motion-reduced);
+  }
+}

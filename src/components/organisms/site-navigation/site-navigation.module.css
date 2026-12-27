@@ -1,0 +1,64 @@
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width-default) solid var(--color-estm-border);
+  border-radius: var(--radius-estm-medium);
+  background: var(--color-estm-surface);
+  box-shadow: var(--shadow-estm-raised);
+}
+
+.navigation > a,
+.navigation span > button {
+  color: var(--color-estm-primary);
+  font: inherit;
+  font-weight: var(--font-weight-estm-semibold);
+}
+
+.navigation > a {
+  overflow-wrap: anywhere;
+  text-underline-offset: var(--space-1);
+}
+
+.navigation > a:hover {
+  color: var(--color-estm-primary-hover);
+}
+
+.navigation span > button {
+  min-height: var(--size-estm-control-min-height);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width-default) solid var(--color-estm-primary);
+  border-radius: var(--radius-estm-small);
+  background: var(--color-estm-primary);
+  color: var(--color-estm-surface);
+  cursor: pointer;
+}
+
+.navigation span > button:hover:not(:disabled) {
+  border-color: var(--color-estm-primary-hover);
+  background: var(--color-estm-primary-hover);
+}
+
+.navigation span > button:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-estm-primary);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.navigation span > button:disabled {
+  border-color: var(--color-estm-border);
+  background: var(--color-estm-canvas);
+  color: var(--color-estm-text-secondary);
+  cursor: wait;
+}
+
+.navigation span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.navigation span [role="alert"] {
+  color: var(--color-estm-error);
+}

@@ -1,0 +1,100 @@
+.comments {
+  margin-top: var(--space-5);
+  padding: var(--space-5);
+  border: var(--border-width-default) solid var(--color-estm-border);
+  border-radius: var(--radius-estm-medium);
+  background: var(--color-estm-surface);
+  box-shadow: var(--shadow-estm-raised);
+  overflow-wrap: anywhere;
+}
+
+.comments h2 {
+  margin-bottom: var(--space-2);
+  color: var(--color-estm-text);
+}
+
+.commentList {
+  display: grid;
+  gap: var(--space-4);
+  padding-inline-start: var(--space-5);
+}
+
+.commentList li {
+  overflow-wrap: anywhere;
+}
+
+.commentList time {
+  color: var(--color-estm-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.form label {
+  color: var(--color-estm-text);
+  font-weight: var(--font-weight-estm-semibold);
+}
+
+.form textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--size-estm-control-min-height);
+  padding: var(--space-3);
+  border: var(--border-width-default) solid var(--color-estm-control-border);
+  border-radius: var(--radius-estm-small);
+  background: var(--color-estm-surface);
+  color: var(--color-estm-text);
+  font: inherit;
+  resize: vertical;
+}
+
+.form textarea:focus-visible {
+  outline-color: var(--color-estm-primary);
+}
+
+.form p[id$="-hint"] {
+  color: var(--color-estm-text-secondary);
+  font-size: var(--font-size-estm-small);
+}
+
+.form [role="alert"] {
+  color: var(--color-estm-error);
+}
+
+.form [role="status"] {
+  color: var(--color-estm-success);
+}
+
+.form button {
+  justify-self: start;
+  min-height: var(--size-estm-control-min-height);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width-default) solid var(--color-estm-primary);
+  border-radius: var(--radius-estm-small);
+  background: var(--color-estm-primary);
+  color: var(--color-estm-surface);
+  font: inherit;
+  font-weight: var(--font-weight-estm-semibold);
+  cursor: pointer;
+}
+
+.form button:hover:not(:disabled) {
+  border-color: var(--color-estm-primary-hover);
+  background: var(--color-estm-primary-hover);
+}
+
+.form button:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-estm-primary);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.form button:disabled {
+  border-color: var(--color-estm-border);
+  background: var(--color-estm-canvas);
+  color: var(--color-estm-text-secondary);
+  cursor: wait;
+}

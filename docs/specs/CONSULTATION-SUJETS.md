@@ -1,0 +1,25 @@
+# Consultation des sujets — lecture publique réelle et routes numériques
+
+Statut : validée. Validation : demande corrective acceptée par l’utilisateur, le 16 décembre 2026. Ce statut couvre uniquement le périmètre ci-dessous.
+
+1. **Exigences produit** : [PRD](../PRD.md), R01–R03. Les visiteurs peuvent parcourir les publications, ouvrir un sujet et lire sa discussion, reconnaître sa catégorie, et ne voir que les informations publiques des auteurs.
+2. **Périmètre** :
+   - Inclus : lecture publique réelle des catégories, sujets, détails et commentaires ; utilisation du dépôt de démonstration uniquement quand `ESTM_BLOG_API_URL` est absente ; statut HTTP 404 réel pour un identifiant numérique de sujet inconnu ; test E2E basé sur le contenu rendu et non sur un nombre fixe d’articles.
+   - Exclus : comptes, session, inscription, socle des écritures et publication, médias, administration, déploiement et toute modification de configuration ou de secret.
+   - Surfaces concernées : `src/app/topics/[slug]/page.tsx`, `src/features/topics/topic-repository.ts`, `src/proxy.ts`, tests repository/Proxy/E2E et cette spec.
+3. **Décisions techniques** :
+   - La route garde le rendu serveur et son `notFound()` pour l’interface de non-trouvé. Avec Next.js 16.5.1, `cacheComponents: true` et un test d’existence effectué à la demande dans la page, Next.js envoie le shell avant la résolution, même avec `instant = false`; le rendu `notFound()` tardif peut donc conserver un statut HTTP 200. `instant = false` ne désactive que la validation d’instantanéité, pas le streaming.
+   - Pour un slug numérique en navigation HTTP directe, le Proxy de Next.js vérifie le dépôt public avant le rendu : une absence confirmée renvoie directement une réponse HTML HTTP 404; une erreur ou une indisponibilité amont laisse la page présenter son état d’indisponibilité, sans inventer un 404. Les requêtes App Router RSC restent dans la page pour préserver son boundary `notFound()`. Le dépôt de démonstration ne contient actuellement pas de slug numérique et les slugs non numériques restent traités par la page App Router.
+   - L’alternative consistant à compter uniquement sur `notFound()` après le chargement est écartée, car elle ne garantit pas le statut HTTP avant le début du flux. Aucun patron React additionnel : le contrôle est une frontière de routage, non une variation de rendu.
+   - Hypothèse technique réversible, sans portée métier : chaque requête GET publique vers l’API expire après 5 secondes. Un timeout ou une erreur réseau produit l’état d’indisponibilité existant, sans données fictives ni 404. Seule une réponse HTTP 404 effectivement reçue de l’API confirme l’absence; cette échéance pourra être ajustée sans changer les règles produit.
+   - Pas de nouvelle dépendance. Aucune clé technique n’est envoyée aux endpoints publics.
+4. **Critères d’acceptation** :
+   - **R01** — Avec une URL API configurée, la liste et le détail utilisent le contenu public réel; un identifiant numérique dont l’API confirme l’absence renvoie HTTP 404 et propose un retour à la liste. Si l’URL est absente, la démonstration locale reste disponible et un identifiant numérique inconnu renvoie également HTTP 404.
+   - **R02** — La catégorie affichée reprend son libellé et sa couleur depuis les données reçues; le test de liste ne suppose aucun nombre fixe de sujets.
+   - **R03** — Les rendus publics exposent les informations publiques de l’auteur uniquement; aucune clé technique n’est transmise dans les requêtes de lecture.
+   - **C01** — L’E2E trouve au moins un article réellement rendu, vérifie un lien accessible de sujet, l’ouvre, puis constate le titre du détail. L’E2E vérifie aussi le statut HTTP de la route numérique inconnue.
+   - **C02** — Si `ESTM_BLOG_API_URL` est absente, le dépôt de démonstration est utilisé; si l’API est configurée mais indisponible, aucune donnée de démonstration ne remplace la réponse.
+   - **C03** — Les GET publics API sont interrompus au bout de 5 secondes. Timeout et erreur réseau restent des états d’indisponibilité; ils ne deviennent pas des 404. Seul un HTTP 404 API confirmé donne l’état introuvable.
+5. **Limites et inconnues** : le contrôle Proxy ajoute une requête de vérification avant le chargement de détail pour les navigations HTTP directes à slug numérique. Une réponse réseau autre que 404 n’est pas assimilée à une absence. Les requêtes RSC sont laissées à la page afin que l’interface App Router existante garde son boundary `notFound()`; le smoke HTTP porte sur la navigation document directe. Le test E2E peut être non vérifiable si l’API configurée est indisponible. Aucune API d’écriture n’est activée.
+6. **Validation** : utilisateur — 16 décembre 2026; périmètre accepté : R01–R03, lecture publique, fallback de démonstration seulement si URL absente, 404 HTTP et preuves associées. Les comptes et le socle des écritures restent explicitement hors périmètre.
+7. **Vérification indépendante** : à compléter par Bineta après l’implémentation. Pour chaque critère, consigner le résultat observé ou « non vérifié »; un build réussi ne prouve ni le parcours navigateur ni le statut HTTP.

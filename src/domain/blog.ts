@@ -14,20 +14,20 @@ export type Topic = {
   id: string;
   slug: string;
   title: string;
-  excerpt: string;
+  excerpt?: string;
   body: string;
   author: PublicUser;
   category: Category;
   publishedAt: string;
-  commentCount: number;
+  commentCount?: number;
 };
 
 export type Comment = {
   id: string;
-  topicId: string;
-  author: PublicUser;
+  topicId?: string;
+  author?: PublicUser | null;
   body: string;
-  parentId: string | null;
+  parentId?: string | null;
   publishedAt: string;
 };
 

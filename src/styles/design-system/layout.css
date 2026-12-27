@@ -1,0 +1,179 @@
+.estm-design-system .ds-skip-link {
+  background-color: var(--estm-primary);
+  border-radius: var(--estm-radius-small);
+  color: var(--estm-surface);
+  left: var(--estm-space-3);
+  padding: var(--estm-space-3);
+  position: absolute;
+  top: var(--skip-link-hidden-offset);
+  z-index: var(--estm-nav-layer);
+}
+
+.estm-design-system .ds-skip-link:focus {
+  top: var(--estm-space-3);
+}
+
+.estm-design-system .ds-page {
+  margin-inline: auto;
+  max-width: var(--estm-content-max);
+  min-height: 100%;
+  padding: var(--estm-space-4);
+}
+
+.estm-design-system .ds-nav {
+  align-items: center;
+  background-color: var(--estm-surface);
+  border: var(--estm-border-width) solid var(--estm-border);
+  border-radius: var(--estm-radius);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--estm-space-4);
+  justify-content: space-between;
+  padding: var(--estm-space-3) var(--estm-space-4);
+}
+
+.estm-design-system .ds-nav--sticky {
+  position: sticky;
+  top: 0;
+  z-index: var(--estm-nav-layer);
+}
+
+.estm-design-system .ds-brand {
+  align-items: center;
+  color: var(--estm-primary);
+  display: inline-flex;
+  font-size: var(--estm-font-lead);
+  font-weight: var(--estm-font-bold);
+  gap: var(--estm-space-2);
+  text-decoration: none;
+}
+
+.estm-design-system .ds-brand-mark {
+  align-items: center;
+  background-color: var(--estm-primary);
+  border-radius: var(--estm-radius-small);
+  color: var(--estm-surface);
+  display: inline-flex;
+  justify-content: center;
+  min-height: var(--estm-control-min-height);
+  min-width: var(--estm-control-min-height);
+}
+
+.estm-design-system .ds-nav-links {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--estm-space-3);
+  list-style: none;
+  padding: 0;
+}
+
+.estm-design-system .ds-nav-links > li > a,
+.estm-design-system .ds-nav-links summary {
+  color: var(--estm-text-secondary);
+  cursor: pointer;
+  display: block;
+  font-weight: var(--estm-font-semibold);
+  padding: var(--estm-space-2);
+  text-decoration: none;
+}
+
+.estm-design-system .ds-nav-links a[aria-current="page"] {
+  border-block-end: var(--estm-space-1) solid var(--estm-primary);
+  color: var(--estm-primary);
+}
+
+.estm-design-system .ds-nav-dropdown {
+  position: relative;
+}
+
+.estm-design-system .ds-nav-dropdown ul {
+  background-color: var(--estm-surface);
+  border: var(--estm-border-width) solid var(--estm-border);
+  border-radius: var(--estm-radius);
+  box-shadow: var(--estm-shadow);
+  list-style: none;
+  min-width: var(--estm-card-min);
+  padding: var(--estm-space-2);
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: var(--estm-nav-layer);
+}
+
+.estm-design-system .ds-nav-dropdown a {
+  display: block;
+  padding: var(--estm-space-2);
+  text-decoration: none;
+}
+
+.estm-design-system .ds-hero {
+  background-color: var(--estm-surface);
+  border: var(--estm-border-width) solid var(--estm-border);
+  border-radius: var(--estm-radius-large);
+  margin-block: var(--estm-space-6);
+  padding: var(--estm-space-6);
+  position: relative;
+}
+
+.estm-design-system .ds-hero::before {
+  background-color: var(--estm-accent);
+  content: "";
+  height: var(--estm-space-2);
+  inset: 0 0 auto;
+  position: absolute;
+}
+
+.estm-design-system .ds-hero h1 {
+  margin-block: var(--estm-space-2) var(--estm-space-4);
+  max-width: var(--layout-copy-max);
+}
+
+.estm-design-system .ds-section {
+  margin-block: var(--estm-space-8);
+  min-width: 0;
+  scroll-margin-top: var(--estm-space-8);
+}
+
+.estm-design-system .ds-section-heading {
+  margin-block-end: var(--estm-space-4);
+}
+
+.estm-design-system .ds-grid {
+  display: grid;
+  gap: var(--estm-space-4);
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+
+.estm-design-system .ds-grid--two,
+.estm-design-system .ds-grid--three {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.estm-design-system .ds-subsection {
+  margin-block-start: var(--estm-space-5);
+}
+
+.estm-design-system .ds-form-grid {
+  display: grid;
+  gap: var(--estm-space-4);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.estm-design-system .ds-footer {
+  background-color: var(--estm-text);
+  border-radius: var(--estm-radius-large);
+  color: var(--estm-surface);
+  margin-block-start: var(--estm-space-8);
+  padding: var(--estm-space-6);
+}
+
+.estm-design-system .ds-footer a {
+  color: var(--estm-surface);
+}
+
+.estm-design-system .ds-footer h2,
+.estm-design-system .ds-footer .ds-eyebrow {
+  color: var(--estm-surface);
+}

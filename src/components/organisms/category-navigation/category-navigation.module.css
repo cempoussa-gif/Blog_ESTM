@@ -1,10 +1,20 @@
 .navigation h2 {
   margin-bottom: var(--space-3);
-  font-size: var(--font-size-base);
+  color: var(--color-estm-text);
+  font-size: var(--font-size-estm-body);
 }
 
 .navigation ul {
   display: grid;
   gap: var(--space-3);
   list-style: none;
+}
+
+.navigation {
+  min-width: 0;
+  padding: var(--space-5);
+  border: var(--border-width-default) solid var(--color-estm-border);
+  border-radius: var(--radius-estm-medium);
+  background: var(--color-estm-surface);
+  box-shadow: var(--shadow-estm-raised);
 }

@@ -1,37 +1,49 @@
 .page {
   width: min(calc(100% - var(--space-6)), var(--layout-reading-max));
+  min-height: var(--layout-page-min-height);
   margin-inline: auto;
   padding: var(--space-6) 0;
+  color: var(--color-estm-text);
+  background: var(--color-estm-canvas);
+  font-family: var(--font-family-estm);
 }
 
 .page > a {
   display: inline-block;
   margin-bottom: var(--space-6);
+  color: var(--color-estm-primary);
+  font-weight: var(--font-weight-estm-semibold);
+  text-underline-offset: var(--space-1);
 }
 
-.page article,
-.comments {
+.page > a:hover {
+  color: var(--color-estm-primary-hover);
+}
+
+.page article {
   padding: var(--space-5);
-  border: var(--border-width-default) solid var(--color-border);
-  border-radius: var(--radius-surface);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-surface);
+  border: var(--border-width-default) solid var(--color-estm-border);
+  border-radius: var(--radius-estm-medium);
+  background: var(--color-estm-surface);
+  box-shadow: var(--shadow-estm-raised);
+  overflow-wrap: anywhere;
 }
 
 .page h1 {
   margin: var(--space-2) 0;
-  line-height: var(--line-height-heading);
+  color: var(--color-estm-text);
+  font-size: var(--font-size-estm-heading);
+  line-height: var(--line-height-estm-tight);
 }
 
 .meta {
   margin-bottom: var(--space-5);
-  color: var(--color-text-muted);
+  color: var(--color-estm-text-secondary);
 }
 
-.comments {
-  margin-top: var(--space-5);
-}
-
-.comments h2 {
-  margin-bottom: var(--space-2);
+.page > p[role="alert"] {
+  padding: var(--space-4);
+  border-inline-start: var(--border-width-strong) solid var(--color-estm-error);
+  background: var(--color-estm-surface);
+  color: var(--color-estm-error);
 }

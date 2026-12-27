@@ -6,7 +6,7 @@
 - **Service central ESTM** — conserve les comptes et les droits. Un compte créé depuis le site doit figurer une seule fois dans l’administration centrale. Cette liste reste réservée à l’administration.
 - **Configuration du déploiement** — chaque application possède sa propre configuration serveur. Une clé technique identifie son titulaire. Elle ne représente jamais le membre connecté et ne permet pas de créer des comptes.
 
-## Contrat disponible en v0.4.0
+## Intégration existante hors R11 (base documentaire v0.4.0)
 
 Adresse de base de production : https://api-blog-estm.artist-dev.com
 
@@ -19,6 +19,37 @@ Adresse de base de production : https://api-blog-estm.artist-dev.com
 | Publication | POST /api/v1/topics et POST /api/v1/topics/{topic_id}/comments | Session du membre pour préserver l’auteur |
 
 Le chemin local /topics/[slug] utilise les données de démonstration. Pour les données distantes, résoudre le lien vers l’identifiant attendu par le service, y compris lors d’une ouverture directe.
+
+## Création d’un compte tiers — contrat public v0.5.1 (R11 uniquement)
+
+Le contrat OpenAPI public v0.5.1 expose `POST /api/v1/admin/users`. Pour le
+parcours R11 du blog, l’appel serveur utilise exclusivement
+`Authorization: Bearer <session super_admin>`; une clé technique n’est jamais
+utilisée. Le service central vérifie le rôle `super_admin`.
+
+Le schéma `AdminAccountCreate` exige `email`, `display_name`, `role` et
+`password_mode`; il définit aussi `password` comme champ facultatif ou nul.
+Le parcours du blog envoie les cinq champs avec `password_mode: "manual"` et
+un mot de passe défini par le super-admin. Il n’autorise dans `role` que
+`member` ou `student` (bien que le contrat central connaisse également le rôle
+`super_admin`).
+
+Seul le statut `201` avec un corps valide `AdminAccountRead` confirme la
+création. Cette réponse exige `id` (integer), `email` (string ou null),
+`display_name` (string), `role` (`UserRole`), `is_active` (boolean) et
+`created_at` (date-time). La réponse navigateur reste minimale et ne contient
+que `id`, `email`, `display_name`, `role` et `created_at`. Un statut différent
+ou un `201` malformé ne confirme aucune création.
+
+Les erreurs documentées comprennent `400`, `401`, `403`, `404`, `409`, `422`,
+`502` et `503`, avec un corps `ErrorResponse` selon le contrat. Le blog affiche
+des messages sûrs, sans détails amont. Le timeout technique de cinq secondes
+et l’erreur réseau sont des résultats incertains : le compte peut déjà exister,
+aucun retry automatique n’est effectué et les champs saisis sont conservés.
+
+R11 autorise uniquement la création d’un compte tiers par un
+`super_admin`. Ce parcours ne fait pas du blog un outil général de gestion des
+comptes; les autres opérations restent dans l’administration centrale.
 
 ## Inscription des membres — contrat de la prochaine version
 

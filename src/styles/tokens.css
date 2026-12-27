@@ -7,8 +7,38 @@
   --color-border: #d9d9d4;
   --color-border-strong: #9b9b95;
 
+  /* ESTM design system: canonical palette, isolated from the existing blog theme. */
+  --color-estm-primary: #18428a;
+  --color-estm-primary-hover: #14366f;
+  --color-estm-secondary: #26693d;
+  --color-estm-accent: #4ad1e5;
+  --color-estm-canvas: #f6f8fc;
+  --color-estm-surface: var(--color-surface);
+  --color-estm-text: #172b4d;
+  --color-estm-text-secondary: #475467;
+  --color-estm-border: #d0d5dd;
+  --color-estm-control-border: var(--color-estm-text-secondary);
+  --color-estm-success: #256b3d;
+  --color-estm-warning: #8a4b08;
+  --color-estm-error: #b42318;
+  --color-estm-info: #175cd3;
+
   /* Typographie */
   --font-family-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-estm: Inter, system-ui, sans-serif;
+  --font-size-estm-caption: var(--font-size-xs);
+  --font-size-estm-small: var(--font-size-sm);
+  --font-size-estm-body: var(--font-size-base);
+  --font-size-estm-lead: 1.25rem;
+  --font-size-estm-heading: 1.5rem;
+  --font-size-estm-display: clamp(2.5rem, 6vw, 4.5rem);
+  --font-size-estm-stat: clamp(2rem, 4vw, 3rem);
+  --font-weight-estm-medium: 500;
+  --font-weight-estm-semibold: 600;
+  --font-weight-estm-bold: var(--font-weight-strong);
+  --line-height-estm-tight: var(--line-height-heading);
+  --line-height-estm-body: var(--line-height-body);
+  --letter-spacing-estm: 0.01em;
   --font-size-xs: 0.8125rem;
   --font-size-sm: 0.875rem;
   --font-size-base: 1rem;
@@ -35,8 +65,13 @@
   --focus-ring-width: 0.1875rem;
   --focus-ring-offset: 0.1875rem;
   --radius-surface: 0.5rem;
+  --radius-estm-small: 0.25rem;
+  --radius-estm-medium: var(--radius-surface);
+  --radius-estm-large: 0.75rem;
+  --radius-estm-pill: 999px;
   --radius-round: 50%;
   --shadow-surface: 0 0.125rem 0.5rem rgb(25 25 25 / 8%);
+  --shadow-estm-raised: 0 0.25rem 1rem rgb(23 43 77 / 12%);
 
   /* Mouvement */
   --motion-fast: 120ms;
@@ -46,11 +81,16 @@
   /* Contraintes partagées */
   --size-category-dot: 0.75rem;
   --layout-content-max: 68rem;
+  --layout-page-min-height: 100vh;
+  --layout-estm-card-min: 14rem;
+  --layout-estm-dialog: 34rem;
   --layout-reading-max: 46rem;
   --layout-message-max: 40rem;
   --layout-copy-max: 48rem;
   --layout-sidebar-min: 13rem;
   --layout-sidebar-max: 16rem;
+  --size-estm-control-min-height: 2.75rem;
+  --size-estm-icon: 1.25rem;
   --skip-link-hidden-offset: -5rem;
   --layer-skip-link: 10;
 }
